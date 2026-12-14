@@ -37,14 +37,14 @@ html[data-gdm-theme="dark"] body [data-gdm-row] {
 
 /* Read vs unread in the list. Gmail only makes unread rows bold, and with the
  * read-row stripe gone the two look alike. Dim read rows' sender, subject,
- * snippet and date to gray (about #9e9e9e once inverted) and make unread
- * text full white. Gmail marks rows zE (unread) and yO (read). Label chips
+ * snippet and date to gray (about #848484 once inverted) and make unread
+ * text soft white (about #d9d9d9). Gmail marks rows zE (unread) and yO (read). Label chips
  * keep their own colors. Colors here are written before inversion. */
 html[data-gdm-theme="dark"] body [role="main"] tr.yO :is(.yX, .a4W, .xW) :not([data-gdm-keep], [data-gdm-keep] *) {
-  color: #6a6a6a !important;
+  color: #888 !important;
 }
 html[data-gdm-theme="dark"] body [role="main"] tr.zE :is(.yX, .a4W, .xW) :not([data-gdm-keep], [data-gdm-keep] *) {
-  color: #000 !important;
+  color: #222 !important;
 }
 
 /* Over a photo theme Gmail draws the top bar, sidebar and rail icons light.
