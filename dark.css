@@ -47,6 +47,14 @@ html[data-gdm-theme="dark"] body [role="main"] tr.zE :is(.yX, .a4W, .xW) :not([d
   color: #222 !important;
 }
 
+/* The red "Draft" beside the sender. Gmail's red comes out as a dim dark red
+ * on the dark list, so pin it to #c5221f, which shows as a light coral
+ * (about #f7a09d) once inverted. Gmail has marked it <font color> and
+ * span.boq. The tr:is(.yO, .zE) keeps this ahead of the read/unread rules. */
+html[data-gdm-theme="dark"] body [role="main"] tr:is(.yO, .zE) :is(.yX, .yW) :is(font[color], .boq) {
+  color: #c5221f !important;
+}
+
 /* Over a photo theme Gmail draws the top bar, sidebar and rail icons light.
  * The page inversion would make them dark on dark (and the open sidebar a
  * light gray panel), so flip those back. content.js sets data-gdm-light-frame
