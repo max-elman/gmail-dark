@@ -44,13 +44,36 @@
 
   // A Gmail photo theme is a big image behind everything. Re-inverted like any
   // other photo it stays bright, so tag it and dark.css replaces it at night.
+  // Attachment previews and big pictures inside an email can be that size too,
+  // but they sit in front of (or in) the mail list, and a theme sits behind it.
   function isBackdrop(el) {
     const r = el.getBoundingClientRect();
-    return r.width >= innerWidth * 0.6 && r.height >= innerHeight * 0.6;
+    if (r.width < innerWidth * 0.6 || r.height < innerHeight * 0.6) return false;
+    return !el.closest('[role="main"]') && !isInFront(el);
+  }
+
+  function isInFront(el) {
+    const r = el.getBoundingClientRect();
+    const x = (Math.max(r.left, 0) + Math.min(r.right, innerWidth)) / 2;
+    const y = (Math.max(r.top, 0) + Math.min(r.bottom, innerHeight)) / 2;
+    // elementsFromPoint skips anything clicks pass through, so allow clicks
+    // on it for the moment of the check.
+    const value = el.style.getPropertyValue('pointer-events');
+    const priority = el.style.getPropertyPriority('pointer-events');
+    el.style.setProperty('pointer-events', 'auto', 'important');
+    const stack = document.elementsFromPoint(x, y); // front to back
+    if (value) el.style.setProperty('pointer-events', value, priority);
+    else el.style.removeProperty('pointer-events');
+    const at = stack.indexOf(el);
+    const mail = stack.findIndex((e) => e.closest('[role="main"], header[role="banner"]'));
+    return at !== -1 && (mail === -1 ? at === 0 : at < mail);
   }
 
   function markBackdrops() {
     if (!document.body) return;
+    for (const el of document.querySelectorAll('[data-gdm-backdrop]')) {
+      if (!isBackdrop(el)) el.removeAttribute('data-gdm-backdrop');
+    }
     for (const img of document.body.getElementsByTagName('img')) {
       if (!img.hasAttribute('data-gdm-backdrop') && isBackdrop(img)) {
         img.setAttribute('data-gdm-backdrop', '');
